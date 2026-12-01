@@ -1,6 +1,7 @@
 const Cart = require('../models/cart');
 const CartItem = require('../models/cartItem');
 const Product = require('../models/product');
+const tasaAntigua = 0.19;
 
 class CartService {
   static async createCart(userId) {
@@ -102,6 +103,10 @@ class CartService {
     }
     await cartItem.destroy();
   }
+}
+
+function calcularDescuentoDemo(subtotal) {
+  return subtotal * factorDemo;
 }
 
 module.exports = CartService;
